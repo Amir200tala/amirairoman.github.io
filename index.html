@@ -1,0 +1,309 @@
+<!doctype html>
+
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>cyber 👁️ amirairoman — Official Package</title>
+  <meta name="description" content="ما در سایه خورشیدیم — این یه چیز دوران زندگیتو تغییر میده. پکیج رسمی امیر: ابزارهای چندپروتکلی امنیت، اتوماسیون، و DevSecOps." />
+  <meta name="theme-color" content="#0b0f14" />  <!-- Open Graph / Twitter -->  <meta property="og:title" content="cyber 👁️ amirairoman — Official" />
+  <meta property="og:description" content="ما در سایه خورشیدیم — این یه چیز دوران زندگیتو تغییر میده." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />  <!-- Fonts -->  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800;900&family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet" />  <style>
+    :root {
+      --bg: #0b0f14;
+      --bg-soft: #0f141b;
+      --card: #111827;
+      --muted: #94a3b8;
+      --text: #e5e7eb;
+      --accent: #3b82f6; /* blue */
+      --accent-2: #22d3ee; /* cyan */
+      --accent-3: #a855f7; /* violet */
+      --ring: rgba(59,130,246,.6);
+      --border: #1f2937;
+    }
+    * { box-sizing: border-box }
+    html, body { height: 100% }
+    body {
+      margin: 0; background: radial-gradient(1200px 800px at 50% -10%, rgba(56,189,248,.12), transparent 60%), var(--bg);
+      color: var(--text);
+      font-family: Vazirmatn, Inter, system-ui, -apple-system, Segoe UI, Roboto;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+      letter-spacing: .1px;
+    }
+    a { color: var(--text); text-decoration: none }
+    img { display:block; max-width: 100% }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px }
+
+    /* Navbar */
+    .nav { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(8px); background: rgba(11,15,20,.6); border-bottom: 1px solid var(--border) }
+    .nav-inner { display:flex; align-items:center; justify-content:space-between; padding:12px 0 }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800 }
+    .nav-links { display:none; gap:20px; font-size:14px }
+    .actions { display:flex; gap:8px; align-items:center }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid var(--border); border-radius:14px; background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); box-shadow: 0 0 0 0 transparent; transition:.2s }
+    .btn:hover { box-shadow: 0 10px 30px -10px rgba(59,130,246,.25) }
+    .switch { padding:8px 12px; border:1px solid var(--border); border-radius:12px; font-size:13px; background: var(--bg-soft) }
+
+    /* Hero */
+    .hero { padding: 48px 0 24px }
+    .center { display:grid; place-items:center; text-align:center }
+    .logo-wrap { width: 140px; height: 140px; border-radius: 999px; display:grid; place-items:center; background: radial-gradient(80px 80px at 50% 45%, rgba(59,130,246,.35), rgba(34,211,238,.2) 60%, transparent 70%); border: 1px solid var(--border); box-shadow: inset 0 0 80px rgba(59,130,246,.15), 0 10px 40px -10px rgba(0,0,0,.5) }
+    .logo { width: 88px; height: 88px; object-fit: contain; filter: drop-shadow(0 0 12px rgba(59,130,246,.25)) }
+    .title { margin: 18px 0 6px; font-size: clamp(28px, 4.4vw, 56px); font-weight: 900; line-height: 1.1; background: linear-gradient(90deg, var(--text), var(--accent), var(--accent-3)); -webkit-background-clip: text; background-clip: text; color: transparent }
+    .tagline { color: var(--muted); font-weight: 600; margin-bottom: 14px }
+    .desc { color: #d1d5db; font-size: 15px; max-width: 780px; margin: 0 auto 22px }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center }
+    .chip { font-size: 12px; padding:6px 10px; border-radius:999px; border:1px solid var(--border); background: rgba(255,255,255,.02) }
+
+    /* Sections */
+    section { padding: 36px 0; border-top:1px solid var(--border) }
+    h2 { font-size: clamp(22px, 3.2vw, 34px); margin: 0 0 16px; font-weight:900 }
+    .grid { display:grid; gap: 16px }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)) }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)) }
+    @media (max-width: 900px) { .nav-links{display:none} .grid-2,.grid-3{grid-template-columns: 1fr} }
+
+    .card { border:1px solid var(--border); border-radius:18px; background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); padding:18px }
+    .muted { color: var(--muted) }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace }
+
+    /* Code block */
+    pre { margin:0; overflow:auto; padding:16px; background:#0a0f16; border-top:1px dashed #1f2937; border-bottom-left-radius:12px; border-bottom-right-radius:12px }
+    .code-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; background:#0e1520; border:1px solid var(--border); border-top-left-radius:12px; border-top-right-radius:12px }
+    .copy { cursor:pointer; border:1px solid var(--border); border-radius:10px; padding:6px 10px; font-size:12px; background: var(--bg-soft) }
+    .copy:active { transform: translateY(1px) }
+
+    /* FAQ */
+    details { border:1px solid var(--border); border-radius:16px; padding:14px 16px; background: rgba(255,255,255,.02) }
+    details+details{ margin-top:10px }
+    summary { cursor:pointer; font-weight:700 }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 26px 0; color: var(--muted); font-size: 14px }
+
+    /* Language helpers */
+    [data-i18n] { transition: opacity .2s ease } 
+    .en { display: none }
+    html[lang="en"] body { direction: ltr }
+    html[lang="en"] .fa { display:none }
+    html[lang="en"] .en { display:block }
+
+    /* Tiny utility */
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center }
+  </style></head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand row">
+        <img src="logo.png" alt="cyber logo" style="width:28px;height:28px;border-radius:999px"/>
+        <span class="fa">cyber 👁️ amirairoman</span>
+        <span class="en">cyber 👁️ amirairoman</span>
+      </div>
+      <div class="nav-links">
+        <a href="#features" class="fa">ویژگی‌ها</a>
+        <a href="#features" class="en">Features</a>
+        <a href="#install" class="fa">نصب</a>
+        <a href="#install" class="en">Install</a>
+        <a href="#docs" class="fa">مستندات</a>
+        <a href="#docs" class="en">Docs</a>
+        <a href="#faq" class="fa">سوالات</a>
+        <a href="#faq" class="en">FAQ</a>
+      </div>
+      <div class="actions">
+        <button id="lang-switch" class="switch" title="Language">FA / EN</button>
+        <a id="github" class="btn" href="#" target="_blank" rel="noreferrer">
+          <span class="fa">گیت‌هاب</span><span class="en">GitHub</span>
+        </a>
+      </div>
+    </div>
+  </nav>  <!-- HERO -->  <header class="hero center container">
+    <div class="logo-wrap"><img class="logo" src="logo.png" alt="logo" /></div>
+    <h1 class="title fa">ما در سایه خورشیدیم</h1>
+    <h1 class="title en">We live in the Sun's shadow</h1>
+    <p class="desc fa">این یه چیز دوران زندگیتو تغییر میده — مجموعه‌ای از ابزارهای ضروری هکری و امنیتی برای اسکریپت‌نویسی، اتوماسیون و تحقیق.</p>
+    <p class="desc en">This will change the era of your life — a curated set of offensive/defensive security tools for scripting, automation and research.</p><div class="chips" aria-label="keywords">
+  <span class="chip mono">#security</span>
+  <span class="chip mono">#automation</span>
+  <span class="chip mono">#vmess</span>
+  <span class="chip mono">#vless</span>
+  <span class="chip mono">#shadowsocks</span>
+  <span class="chip mono">#osint</span>
+</div>
+
+<div class="row" style="margin-top:16px">
+  <a class="btn" href="#install"><span class="fa">نصب سریع</span><span class="en">Quick Install</span></a>
+  <a class="btn" href="#docs"><span class="fa">شروع کنید</span><span class="en">Get Started</span></a>
+</div>
+
+  </header>  <!-- FEATURES -->  <section id="features">
+    <div class="container">
+      <h2 class="fa">ویژگی‌ها</h2>
+      <h2 class="en">Features</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <strong class="fa">چندپروتکلی</strong><strong class="en">Multi‑Protocol</strong>
+          <p class="muted fa">پشتیبانی از VMess/VLESS/SS با تشخیص خودکار و خروجی استاندارد.</p>
+          <p class="muted en">VMess/VLESS/SS support with auto detection and normalized output.</p>
+        </div>
+        <div class="card">
+          <strong class="fa">اتصال هوشمند</strong><strong class="en">Smart Connect</strong>
+          <p class="muted fa">سنجش تاخیر و انتخاب بهترین سرور طبق پایداری.</p>
+          <p class="muted en">Latency measurement and best‑server selection by stability.</p>
+        </div>
+        <div class="card">
+          <strong class="fa">سبک و سریع</strong><strong class="en">Lightweight</strong>
+          <p class="muted fa">بدون وابستگی‌های سنگین؛ مناسب Termux و سرورهای کم‌منبع.</p>
+          <p class="muted en">No heavy deps; friendly to Termux and low‑spec servers.</p>
+        </div>
+        <div class="card">
+          <strong class="fa">قابل توسعه</strong><strong class="en">Extensible</strong>
+          <p class="muted fa">API تمیز با هوک‌ها برای افزودن ماژول‌های اختصاصی.</p>
+          <p class="muted en">Clean API & hooks to extend with your own modules.</p>
+        </div>
+        <div class="card">
+          <strong class="fa">متن‌باز و شفاف</strong><strong class="en">Open & Transparent</strong>
+          <p class="muted fa">لاگ‌پذیری کامل و ردیابی اقدامات برای ممیزی.</p>
+          <p class="muted en">Full logging & traceability for auditing.</p>
+        </div>
+        <div class="card">
+          <strong class="fa">آماده تولید</strong><strong class="en">Production‑Ready</strong>
+          <p class="muted fa">اسکریپت‌های نمونه، بهترین تنظیمات و الگوهای امن.</p>
+          <p class="muted en">Recipe scripts, sane defaults and secure patterns.</p>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- INSTALL -->  <section id="install">
+    <div class="container">
+      <h2 class="fa">نصب</h2>
+      <h2 class="en">Install</h2><div class="card">
+    <div class="code-head"><span class="mono">npm / yarn / pnpm</span><button class="copy" data-copy="npm i cyber-amirairoman">Copy</button></div>
+    <pre class="mono">npm i cyber-amirairoman
+
+or
+
+yarn add cyber-amirairoman
+
+or
+
+pnpm add cyber-amirairoman</pre> </div>
+
+<p class="muted" style="margin-top:10px">
+    <span class="fa">نام پکیج در npm را می‌توانی بعداً جایگزین کنی.</span>
+    <span class="en">You can replace the npm name later.</span>
+  </p>
+</div>
+
+  </section>  <!-- DOCS -->  <section id="docs">
+    <div class="container">
+      <h2 class="fa">مستندات</h2>
+      <h2 class="en">Documentation</h2><div class="grid grid-2">
+    <div class="card">
+      <strong class="fa">شروع سریع</strong><strong class="en">Quick Start</strong>
+      <div class="code-head"><span class="mono">TypeScript</span><button class="copy" data-copy="import { parseConfigs, pickBest, connect } from 'cyber-amirairoman'\n\nconst urls = [ 'vmess://...', 'vless://...', 'ss://...' ];\nconst configs = parseConfigs(urls);\nconst best = await pickBest(configs, { timeoutMs: 1200 });\nawait connect(best);\nconsole.log('Connected:', best.name);">Copy</button></div>
+      <pre class="mono">import { parseConfigs, pickBest, connect } from 'cyber-amirairoman'
+
+const urls = [ 'vmess://...', 'vless://...', 'ss://...' ] const configs = parseConfigs(urls) const best = await pickBest(configs, { timeoutMs: 1200 }) await connect(best) console.log('Connected:', best.name)</pre> </div>
+
+<div class="card">
+      <strong class="fa">API سطح بالا</strong><strong class="en">High‑Level API</strong>
+      <ul class="muted">
+        <li><span class="mono">parseConfigs(urls)</span> — <span class="fa">پارس URL/متن و خروجی استاندارد</span><span class="en">parse URLs/raw text to normalized objects</span></li>
+        <li><span class="mono">measureLatency(cfg)</span> — <span class="fa">سنجش تاخیر</span><span class="en">latency probe</span></li>
+        <li><span class="mono">pickBest(cfgs, opts)</span> — <span class="fa">انتخاب بهترین</span><span class="en">choose best candidate</span></li>
+        <li><span class="mono">connect(cfg)</span> — <span class="fa">اتصال</span><span class="en">connect</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+  </section>  <!-- CHANGELOG -->  <section id="changelog">
+    <div class="container">
+      <h2 class="fa">تغییرات</h2>
+      <h2 class="en">Changelog</h2>
+      <div class="grid grid-3">
+        <div class="card"><strong>v1.0.0</strong><p class="muted fa">انتشار اولیه با parse/pick/connect</p><p class="muted en">Initial release with parse/pick/connect</p></div>
+        <div class="card"><strong>v1.1.0</strong><p class="muted fa">بهبود سنجش تاخیر</p><p class="muted en">Better latency probing</p></div>
+        <div class="card"><strong>v1.2.0</strong><p class="muted fa">پشتیبانی بیشتر SS</p><p class="muted en">Enhanced SS support</p></div>
+      </div>
+    </div>
+  </section>  <!-- FAQ -->  <section id="faq">
+    <div class="container">
+      <h2 class="fa">سوالات پرتکرار</h2>
+      <h2 class="en">Frequently Asked Questions</h2><details>
+    <summary class="fa">این پکیج دقیقاً چیه؟</summary>
+    <summary class="en">What exactly is this package?</summary>
+    <p class="muted fa">یه مجموعه ابزار امنیتی چندپروتکلی برای پارس، تست و اتصال خودکار؛ مناسب هم برای ترموکس و هم سرور.</p>
+    <p class="muted en">A multi‑protocol security toolkit to parse, test and auto‑connect; works on Termux and servers.</p>
+  </details>
+
+  <details>
+    <summary class="fa">چطور نصبش کنم؟</summary>
+    <summary class="en">How do I install?</summary>
+    <p class="muted">npm / yarn / pnpm — بخش نصب بالا رو ببین.</p>
+  </details>
+
+  <details>
+    <summary class="fa">آیا متنه بازه و رایگان؟</summary>
+    <summary class="en">Is it open‑source and free?</summary>
+    <p class="muted fa">بله، MIT. می‌تونی در پروژه‌های شخصی/تجاری هم استفاده کنی.</p>
+    <p class="muted en">Yes, MIT. Free for personal and commercial use.</p>
+  </details>
+
+  <details>
+    <summary class="fa">پشتیبانی و باگ‌ریپورت کجاست؟</summary>
+    <summary class="en">Where to get support / report bugs?</summary>
+    <p class="muted fa">داخل گیت‌هاب ایشو باز کن. لینک نوار بالا.</p>
+    <p class="muted en">Open an issue on GitHub (link in the top bar).</p>
+  </details>
+</div>
+
+  </section>  <footer>
+    <div class="container row" style="justify-content:space-between">
+      <div>© <span id="year"></span> — cyber 👁️ amirairoman</div>
+      <div class="muted">Built with ❤️ — Dark by default</div>
+    </div>
+  </footer>  <script>
+    // ——— Runtime helpers
+    const $ = (sel, el=document) => el.querySelector(sel);
+    const $$ = (sel, el=document) => Array.from(el.querySelectorAll(sel));
+
+    // Persisted language (default FA)
+    const LANG_KEY = 'cyber_lang';
+    function applyLang(lang){
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+      localStorage.setItem(LANG_KEY, lang);
+    }
+    const initialLang = localStorage.getItem(LANG_KEY) || 'fa';
+    applyLang(initialLang);
+
+    // Language switcher
+    $('#lang-switch').addEventListener('click', () => {
+      applyLang(document.documentElement.lang === 'fa' ? 'en' : 'fa');
+    });
+
+    // Copy buttons
+    $$('.copy').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copied'; setTimeout(()=>btn.textContent='Copy',1200); } catch(e) {}
+      });
+    });
+
+    // Year
+    $('#year').textContent = new Date().getFullYear();
+
+    // GitHub link placeholder — set once you have the repo URL
+    const GH_URL = localStorage.getItem('cyber_repo') || '#';
+    $('#github').href = GH_URL;
+
+    // Smooth anchors
+    $$('a[href^="#"]').forEach(a=>a.addEventListener('click', e=>{
+      const id = a.getAttribute('href').slice(1);
+      const target = document.getElementById(id);
+      if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    }));
+  </script></body>
+</html>
